@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuku Promo Finder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#FBF8F4;--card:#fff;--line:#E8E1D8;--ink:#231F1B;--mute:#6B635B;--accent:#E4572E;--accent2:#C8431C;--soft:#FDEEE8;
+--green:#1F8A5B;--greenbg:#E9F6EF;--amber:#A86A0B;--amberbg:#FFF4DC;--red:#B8321F;--redbg:#FDECE9;--blue:#2E86AB;--bluebg:#E8F3F8;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{line-height:1.2;margin:0}
+a{color:var(--accent2)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.brand .logo{width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:20px}
+.earlier{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+select,input[type=text],input[type=password],input[type=number]{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.hero{padding:30px 0 8px}
+.hero h1{font-size:30px;letter-spacing:-.3px}
+.hero p{color:var(--mute);margin:8px 0 0;max-width:720px;font-size:17px}
+.flow{display:flex;gap:10px;margin:22px 0 6px;flex-wrap:wrap}
+.flow .f{flex:1;min-width:210px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;opacity:.65}
+.flow .f.active{opacity:1;border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.flow .f.done{opacity:1}
+.flow .n{width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;flex:none}
+.flow .active .n{background:var(--accent);color:#fff}
+.flow .done .n{background:var(--green);color:#fff}
+.flow b{display:block;font-size:15px}
+.flow span{font-size:13px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:16px 0}
+.card h2{font-size:21px;display:flex;align-items:center;gap:10px}
+.card h2 .num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;display:grid;place-items:center}
+.card .sub{color:var(--mute);margin:4px 0 16px}
+.drop{border:2px dashed #D6CBBE;border-radius:12px;padding:30px 16px;text-align:center;cursor:pointer;background:#FEFCFA;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--soft)}
+.drop .big{font-size:34px}
+.drop b{display:block;font-size:17px;margin-top:4px}
+.drop span{color:var(--mute);font-size:14px}
+.linkbtn{background:none;border:none;color:var(--accent2);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:#cfc3b4;background:#FCFAF7}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent2)}
+.btn.big{padding:14px 26px;font-size:18px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:12px}
+.note.ok{background:var(--greenbg);color:#14573A}
+.note.warn{background:var(--amberbg);color:#7A4A06}
+.note.err{background:var(--redbg);color:#8C2414}
+.note.info{background:var(--bluebg);color:#1B5C78}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.tile{border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;display:block}
+.tile input{display:none}
+.tile.sel{border-color:var(--accent);background:var(--soft)}
+.tile b{display:block;font-size:17px}
+.tile span{color:var(--mute);font-size:14px}
+.tile .tag{display:inline-block;background:var(--green);color:#fff;border-radius:99px;font-size:12px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+label.f{display:block;font-weight:600;margin:16px 0 6px}
+.hint{font-weight:400;color:var(--mute);font-size:14px}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap}
+.keyrow input{flex:1;min-width:230px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#F1ECE5;border-radius:99px;padding:3px 11px;font-size:13px;color:#4C443C;white-space:nowrap}
+.chip.g{background:var(--greenbg);color:#14573A}.chip.a{background:var(--amberbg);color:#7A4A06}.chip.r{background:var(--redbg);color:#8C2414}.chip.b{background:var(--bluebg);color:#1B5C78}
+button.chip{border:1px solid transparent;cursor:pointer;font:inherit;font-size:13px}
+button.chip:hover{border-color:var(--accent)}
+details summary{cursor:pointer;color:var(--accent2);font-weight:600;margin-top:14px}
+details .inner{margin-top:10px}
+.adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.progress{height:14px;background:#EFE9E1;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .5s}
+pre.log{background:#1F1B18;color:#E8E1D8;border-radius:10px;padding:12px;font-size:12.5px;overflow:auto;max-height:180px;white-space:pre-wrap;margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0 4px}
+.kpi{background:#FAF6F1;border-radius:12px;padding:12px 14px}
+.kpi b{font-size:26px;display:block;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:22px 0 16px;overflow:auto}
+.tab{font:inherit;font-weight:600;background:none;border:none;padding:11px 14px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{color:var(--accent2);border-color:var(--accent)}
+.promo{display:grid;grid-template-columns:84px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0}
+@media(max-width:620px){.promo{grid-template-columns:1fr}}
+.rank{text-align:center}
+.rank .no{width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center;margin:0 auto}
+.rank .sc{margin-top:8px;font-weight:800;font-size:22px;line-height:1}
+.rank .sc small{font-size:12px;color:var(--mute);font-weight:600}
+.rank .lbl{font-size:12.5px;font-weight:700;margin-top:3px}
+.lbl.e{color:var(--green)}.lbl.s{color:#3E8E41}.lbl.g{color:var(--amber)}.lbl.o{color:var(--mute)}
+.promo h3{font-size:19px}
+.when{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.bar{position:relative;height:12px;background:#EFE9E1;border-radius:99px;margin:4px 0 14px}
+.bar i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:99px;min-width:4px}
+.box{border-left:4px solid var(--line);background:#FAF6F1;border-radius:0 10px 10px 0;padding:9px 13px;margin:9px 0}
+.box.h{border-color:var(--accent)}.box.c{border-color:var(--blue)}.box.w{border-color:var(--green)}
+.box .t{font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;color:var(--mute)}
+.box q{display:block;font-style:italic;margin-top:2px;quotes:none}
+.box p{margin:3px 0 0}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:12px 0 4px}
+.m small{display:flex;justify-content:space-between;color:var(--mute);font-size:12.5px}
+.m .tr{height:7px;background:#EFE9E1;border-radius:99px;margin-top:3px}
+.m .tr i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acts .btn{padding:7px 12px;font-size:14px}
+.lines{margin-top:10px;max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 0;background:#fff}
+.ln{padding:4px 12px;font-size:14.5px;display:flex;gap:10px}
+.ln code{color:var(--mute);font-size:12.5px;flex:none;padding-top:2px}
+.ln.hl{background:var(--soft);border-left:4px solid var(--accent);padding-left:8px}
+.ln.cut{color:var(--mute);justify-content:center;font-style:italic;background:#F6F1EA}
+.ln .who{font-weight:700}
+.ln .act{color:var(--mute);font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);cursor:pointer;white-space:nowrap;position:sticky;top:0;background:#fff}
+th:hover{color:var(--accent2)}
+tr:hover td{background:#FEFBF8}
+.tblwrap{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.ck .ic{font-size:20px;flex:none;width:26px;text-align:center}
+.ck b{display:block}.ck span{color:var(--mute);font-size:14px}
+.ck .pc{margin-left:auto;font-weight:700;white-space:nowrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 10px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.big-bar{position:relative;height:40px;background:#EFE9E1;border-radius:10px;margin:8px 0}
+.big-bar div{position:absolute;top:4px;height:32px;border-radius:7px;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;opacity:.92}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1}
+footer{color:var(--mute);font-size:13px;padding:24px 0 50px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><div class="logo">🎬</div> Kuku Promo Finder</div>
+  <div class="earlier" id="earlierBox" hidden>Earlier results:
+    <select id="earlierSel"></select> <button class="btn" id="earlierBtn" style="padding:6px 12px">Open</button></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Find the best promo clips in your drama scripts</h1>
+    <p>Add your screenplay files. The app finds the 20–60 second moments that make strangers stop scrolling — an opening that grabs, an ending that leaves them hanging — and tells you which to post first.</p>
+    <div class="flow" id="flow">
+      <div class="f active" data-s="1"><div class="n">1</div><div><b>Add your scripts</b><span>a .zip or .txt files</span></div></div>
+      <div class="f" data-s="2"><div class="n">2</div><div><b>Choose how to judge</b><span>Gemini AI or a quick scan</span></div></div>
+      <div class="f" data-s="3"><div class="n">3</div><div><b>Get your promo list</b><span>ranked, with exact timestamps</span></div></div>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="card" id="card1">
+    <h2><span class="num">1</span> Add your scripts</h2>
+    <p class="sub">Use the same .zip you were given (all the episode .txt files inside). Nothing leaves your computer in this step.</p>
+    <div class="drop" id="drop">
+      <div class="big">📂</div>
+      <b>Drop your scripts here, or click to choose</b>
+      <span>.zip or .txt files</span>
+      <input type="file" id="file" accept=".zip,.txt" multiple hidden>
+    </div>
+    <div style="margin-top:10px" id="folderWrap"><button class="linkbtn" id="folderToggle">My scripts are in a folder on this computer</button></div>
+    <div id="folderBox" hidden class="row" style="margin-top:8px">
+      <input type="text" id="folderPath" style="flex:1;min-width:260px" placeholder="Example: C:\Users\you\Downloads\scripts">
+      <button class="btn" id="folderGo">Use this folder</button>
+    </div>
+    <div id="packMsg"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card" id="card2">
+    <h2><span class="num">2</span> Choose how to judge the clips</h2>
+    <p class="sub">Gemini reads each episode like an editor would, so its picks are smarter. The quick scan uses simple rules — instant, but rougher.</p>
+    <div class="tiles">
+      <label class="tile sel" id="tileG"><input type="radio" name="mode" value="gemini" checked>
+        <b>✨ Gemini AI <span class="tag">recommended</span></b><span>Smarter picks. Uses your free Gemini key. About 6–10 minutes for 50 episodes.</span></label>
+      <label class="tile" id="tileR"><input type="radio" name="mode" value="rules">
+        <b>⚡ Quick scan (no AI)</b><span>No key needed. Finishes in seconds. Good for a first look.</span></label>
+    </div>
+
+    <div id="geminiBox">
+      <label class="f" for="key" id="keyLabel">Your Gemini API key <span class="hint">— free from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (sign in with Google → “Create API key”)</span></label>
+      <div class="keyrow" id="keyRow">
+        <input type="password" id="key" placeholder="Paste the key here (starts with AIza…)" autocomplete="off" spellcheck="false">
+        <button class="btn" id="keyShow" title="Show / hide">👁</button>
+        <button class="btn" id="keyCheck">Check key</button>
+      </div>
+      <div id="envKey" class="note info" hidden></div>
+      <div id="keyMsg"></div>
+
+      <label class="f" for="model">Gemini model <span class="hint">— the default is the fastest, cheapest one, which has the highest free limits</span></label>
+      <input type="text" id="model" list="modelList" style="width:100%;max-width:420px">
+      <datalist id="modelList"></datalist>
+      <div class="chips" id="modelChips"></div>
+      <div class="hint" style="margin-top:6px">Click “Check key” to see exactly which models your key can use. If the chosen one isn't available, the app switches to the closest Flash-Lite automatically.</div>
+    </div>
+
+    <details>
+      <summary>More options</summary>
+      <div class="inner adv">
+        <div><label class="f" style="margin-top:0">How many “post these first”?</label><input type="number" id="topn" value="10" min="3" max="30"></div>
+        <div><label class="f" style="margin-top:0">Max requests per minute</label><input type="number" id="rpm" value="10" min="1" max="120"><div class="hint">Free keys allow about 10–15. Lower it if you see rate-limit messages.</div></div>
+        <div><label class="f" style="margin-top:0">Try it small first</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="quick"> Only the first 3 episodes</label></div>
+      </div>
+    </details>
+    <div class="note warn" style="margin-top:14px" id="privacy">Privacy: with Gemini, the script text is sent to Google. Free-tier inputs may be used to improve Google's products. The scripts are confidential — if you're not comfortable with that, use the quick scan.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card" id="card3">
+    <h2><span class="num">3</span> Find the promos</h2>
+    <p class="sub" id="runSub">Press the button. You can leave this page open and wait — progress shows below.</p>
+    <div class="row"><button class="btn primary big" id="runBtn" disabled>🔎 Find promos</button><span id="runHint" class="hint"></span></div>
+    <div id="progBox" hidden>
+      <div style="display:flex;justify-content:space-between;margin-top:16px;gap:10px;flex-wrap:wrap"><b id="phase"></b><span class="hint" id="eta"></span></div>
+      <div class="progress"><i id="progBar"></i></div>
+      <details><summary>Show details</summary><pre class="log" id="log"></pre></details>
+    </div>
+    <div id="runErr"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" hidden>
+    <div class="card" style="margin-top:28px">
+      <h2 id="resTitle">Your promo list is ready</h2>
+      <p class="sub" id="resSub"></p>
+      <div class="kpis" id="kpis"></div>
+      <div id="resNotes"></div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-t="best">⭐ Best promos</button>
+      <button class="tab" data-t="all">📋 All promos</button>
+      <button class="tab" data-t="ep">🎞 Episode view</button>
+      <button class="tab" data-t="trust">✅ Can I trust this?</button>
+      <button class="tab" data-t="dl">⬇ Download</button>
+    </div>
+    <div id="t_best"></div>
+    <div id="t_all" hidden></div>
+    <div id="t_ep" hidden></div>
+    <div id="t_trust" hidden></div>
+    <div id="t_dl" hidden></div>
+  </section>
+
+  <footer id="foot">Runs on your computer only · results are saved in the “runs” folder next to this app · if something looks wrong, see app_log.txt in the same folder.<span id="ver"></span></footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=t=>{t=Math.max(0,t);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')};
+const mmssx=t=>{const m=Math.floor(t/60);return String(m).padStart(2,'0')+':'+(t-60*m).toFixed(2).padStart(5,'0')};
+const S={pack:null,mode:'gemini',envKey:false,run:null,data:null,ep:{},timer:null,defModel:'gemini-3.5-flash-lite',sort:{k:'rank',d:1}};
+const COLORS=['#E4572E','#2E86AB','#6A994E','#9B5DE5','#E09F3E','#2A9D8F'];
+
+async function api(path,opts){
+  let r; try{ r=await fetch(path,opts); }catch(e){ throw new Error('Lost contact with the Promo Finder. If it runs on your computer, check its window is still open and refresh. If it is a website, it may have been asleep or restarted: refresh the page and add your scripts again.'); }
+  let d; try{ d=await r.json(); }catch(e){ d={error:'The app gave an unexpected answer.'}; }
+  if(!r.ok||d.error) throw new Error(d.error||'Something went wrong.');
+  return d;
+}
+const post=(p,b)=>api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+function note(el,kind,html){el.innerHTML=html?`<div class="note ${kind}">${html}</div>`:''}
+
+/* ---------- steps indicator ---------- */
+function updateFlow(){
+  const have=!!S.pack, ready=have&&canRun(), done=!!S.data;
+  $$('#flow .f').forEach(f=>{const n=+f.dataset.s;f.classList.remove('active','done');
+    let c='';
+    if(n===1) c=have?'done':'active';
+    if(n===2) c=!have?'':(ready?'done':'active');
+    if(n===3) c=done?'done':(ready?'active':'');
+    if(c) f.classList.add(c);
+    const num=$('.n',f); num.textContent=f.classList.contains('done')?'✓':n;});
+  $('#runBtn').disabled=!ready||S.busy;
+  $('#runHint').textContent=!have?'Add your scripts first (step 1).':(!canRun()?'Paste your Gemini key in step 2, or choose the quick scan.':'');
+}
+function canRun(){return S.mode==='rules'||($('#key').value.trim().length>0&&!(S.dep&&!S.dep.allow_user_keys))||S.envKey}
+
+/* ---------- step 1: scripts ---------- */
+const drop=$('#drop'), fileIn=$('#file');
+drop.onclick=()=>fileIn.click();
+['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',ev=>upload(ev.dataTransfer.files));
+fileIn.onchange=()=>upload(fileIn.files);
+$('#folderToggle').onclick=()=>{$('#folderBox').hidden=!$('#folderBox').hidden};
+$('#folderGo').onclick=async()=>{
+  try{ packOk(await post('/api/pack',{path:$('#folderPath').value})); }catch(e){ note($('#packMsg'),'err',esc(e.message)); }
+};
+async function upload(list){
+  const files=[...list].filter(f=>/\.(zip|txt)$/i.test(f.name));
+  if(!files.length){note($('#packMsg'),'err','Please choose a .zip or .txt file.');return}
+  let info=null;
+  try{
+    for(let i=0;i<files.length;i++){
+      note($('#packMsg'),'info',`Reading ${esc(files[i].name)} (${i+1} of ${files.length})…`);
+      info=await api(`/api/upload?name=${encodeURIComponent(files[i].name)}&reset=${i===0?1:0}`,{method:'POST',body:files[i]});
+    }
+    packOk(info);
+  }catch(e){ S.pack=null; note($('#packMsg'),'err',esc(e.message)); updateFlow(); }
+}
+function packOk(info){
+  S.pack=info;
+  const w=info.warnings.length?`<details><summary>${info.warnings.length} small warning(s)</summary><div class="inner">${info.warnings.map(esc).join('<br>')}</div></details>`:'';
+  note($('#packMsg'),'ok',`✓ Found <b>${info.count} episodes</b> · ${info.minutes} minutes of story · ${info.shots} camera shots.${w}`);
+  updateFlow();
+  if(!S.data) $('#card2').scrollIntoView({block:'start'});
+}
+
+/* ---------- step 2: engine & key ---------- */
+$$('input[name=mode]').forEach(r=>r.onchange=()=>{
+  S.mode=r.value; $('#tileG').classList.toggle('sel',S.mode==='gemini'); $('#tileR').classList.toggle('sel',S.mode==='rules');
+  $('#geminiBox').hidden=S.mode!=='gemini'; $('#privacy').hidden=S.mode!=='gemini'; updateFlow();
+});
+$('#key').oninput=()=>{$('#keyMsg').innerHTML='';updateFlow()};
+$('#keyShow').onclick=()=>{const k=$('#key');k.type=k.type==='password'?'text':'password'};
+$('#keyCheck').onclick=async()=>{
+  const b=$('#keyCheck'); b.disabled=true; b.textContent='Checking…';
+  try{
+    const d=await post('/api/models',{key:$('#key').value});
+    const cur=$('#model').value.trim();
+    const ids=d.models.map(m=>m.id);
+    $('#modelList').innerHTML=d.models.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+    if(!ids.includes(cur)) $('#model').value=d.recommended;
+    const lite=d.models.filter(m=>/flash-lite/.test(m.id)).slice(0,8), rest=d.models.filter(m=>!/flash-lite/.test(m.id)).slice(0,6);
+    $('#modelChips').innerHTML=[...lite,...rest].map(m=>`<button class="chip ${m.id===d.recommended?'g':''}" data-m="${esc(m.id)}">${esc(m.name)}${m.id===d.recommended?' ★':''}</button>`).join('');
+    $$('#modelChips .chip').forEach(c=>c.onclick=()=>{$('#model').value=c.dataset.m});
+    note($('#keyMsg'),'ok',`✓ Your key works. ${d.models.length} Gemini models are available. Recommended: <b>${esc(d.recommended)}</b>.`);
+  }catch(e){ note($('#keyMsg'),'err',esc(e.message)); }
+  b.disabled=false; b.textContent='Check key'; updateFlow();
+};
+
+/* ---------- step 3: run ---------- */
+$('#runBtn').onclick=async()=>{
+  note($('#runErr'),'',''); S.busy=true; updateFlow();
+  try{
+    const r=await post('/api/run',{mode:S.mode,key:$('#key').value,model:$('#model').value,top_n:+$('#topn').value||10,rpm:+$('#rpm').value||10,quick:$('#quick').checked});
+    S.run=r.run; $('#progBox').hidden=false; poll();
+  }catch(e){ S.busy=false; note($('#runErr'),'err',esc(e.message)); updateFlow(); }
+};
+function poll(){
+  clearInterval(S.timer);
+  S.timer=setInterval(async()=>{
+    try{
+      const s=await api('/api/status?run='+S.run);
+      $('#phase').textContent=s.phase; $('#progBar').style.width=Math.min(100,Math.round(100*s.done/Math.max(1,s.total)*(s.state==='done'?1:.97)))+'%';
+      $('#log').textContent=s.log.join('\n');
+      const rem=s.done>0&&s.state==='running'?Math.round(s.elapsed/s.done*(s.total-s.done)):0;
+      $('#eta').textContent=s.state==='running'?`${s.done} of ${s.total} episodes · ${s.elapsed}s elapsed`+(rem>5?` · about ${rem>90?Math.round(rem/60)+' min':rem+' s'} left`:''):'';
+      if(s.state==='done'){clearInterval(S.timer);S.busy=false;$('#progBar').style.width='100%';await loadResults(S.run);updateFlow();}
+      if(s.state==='error'){clearInterval(S.timer);S.busy=false;showRunError(s);updateFlow();}
+    }catch(e){clearInterval(S.timer);S.busy=false;note($('#runErr'),'err',esc(e.message));updateFlow();}
+  },1000);
+}
+function showRunError(s){
+  $('#progBox').hidden=true;
+  let tip='';
+  if(/key/i.test(s.error)) tip='<br>👉 Re-copy the key from aistudio.google.com/apikey and press “Check key”.';
+  else if(/quota/i.test(s.error)) tip='<br>👉 Wait until tomorrow, choose another model, or use the quick scan for now.';
+  else if(/internet|network/i.test(s.error)) tip='<br>👉 Check your internet connection and try again.';
+  note($('#runErr'),'err',`<b>It stopped:</b> ${esc(s.error)}${tip}`);
+}
+
+/* ---------- results ---------- */
+const HUMAN={
+ hook_within_3s:'The opening is weak — nothing strong happens in the first 3 seconds.',
+ ends_unresolved:'It ends on a calm moment, so the cliffhanger may be weak.',
+ length_20_60:'The length is outside 20–60 seconds.',
+ inside_episode:'The clip runs past the end of the episode.',
+ segments_in_order:'The joined pieces are out of order.',
+ spoiler_risk_high:'May spoil a big twist — better not to post this one early.',
+ auto_trimmed_end_to_fit_60s:'The ending was trimmed slightly to fit the 60-second limit.',
+ opened_on_sfx_shifted:'The start was moved to the first spoken or visible moment.'
+};
+function humanFlag(f){ if(f.startsWith('model_vs_rules_disagree'))return 'Gemini and the simple rules disagree about this clip — worth a quick look.'; return HUMAN[f]||f; }
+const scoreLabel=v=>v>=8?['Excellent','e']:v>=7?['Strong','s']:v>=6?['Good','g']:['Okay','o'];
+const segText=p=>p.segments.map(s=>`${mmss(s.start)} → ${mmss(s.end)}`).join('  +  ');
+
+async function loadResults(id){
+  const d=await api('/api/results?run='+id); S.data=d; S.run=id;
+  const m=d.meta||{}, sm=d.summary||{}, rows=d.promos, topN=m.top_n||10;
+  $('#results').hidden=false;
+  const ai=m.mode==='gemini';
+  $('#resTitle').textContent='Your promo list is ready';
+  $('#resSub').innerHTML=`We found <b>${rows.length} promos</b> in <b>${new Set(rows.map(r=>r.episode)).size} episodes</b>. The first ${Math.min(topN,rows.length)} are the ones to post first. `+
+    (ai?`<span class="chip g">Picked by ${esc(m.model||'Gemini')}</span>`:`<span class="chip a">Quick scan, no AI — rougher picks</span>`)+(m.quick?` <span class="chip a">Test run: first 3 episodes only</span>`:'');
+  const flagged=rows.filter(r=>r.flags&&r.flags.length).length;
+  $('#kpis').innerHTML=[[rows.length,'promos found'],[Math.min(topN,rows.length),'to post first'],[flagged,'worth a double-check'],[(m.seconds||0)+'s','time taken']].map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${k[1]}</span></div>`).join('');
+  let notes='';
+  if(sm.model_note) notes+=`<div class="note info">${esc(sm.model_note)}</div>`;
+  const probs=(sm.log||[]).filter(l=>!/dropped overlapping duplicate/.test(l));
+  if(probs.length) notes+=`<div class="note warn">${probs.length} episode(s) needed a fallback: Gemini's answer there couldn't be used, so the simple rules picked instead. Details are in “Can I trust this?”.</div>`;
+  $('#resNotes').innerHTML=notes;
+  renderBest(); renderAll(); renderEp(); renderTrust(); renderDl();
+  showTab('best');
+  $('#results').scrollIntoView({block:'start'});
+}
+function showTab(t){
+  $$('#tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  ['best','all','ep','trust','dl'].forEach(x=>$('#t_'+x).hidden=x!==t);
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab'); if(b) showTab(b.dataset.t)};
+
+function meters(p){
+  const ai=p.source==='llm'&&p.scores&&Object.keys(p.scores).length;
+  const v=ai?p.scores:{hook:p.rule_scores.hook,cliffhanger:p.rule_scores.cliff,standalone:p.rule_scores.standalone,intensity:p.rule_scores.intensity};
+  const L=[['hook','Opening hook'],['cliffhanger','Cliffhanger'],['standalone','Easy to follow'],['intensity','Intensity']];
+  return `<div class="meters">${L.map(([k,n])=>{const x=Math.max(0,Math.min(10,+v[k]||0));return `<div class="m"><small><span>${n}</span><b>${x.toFixed(0)}/10</b></small><div class="tr"><i style="width:${x*10}%"></i></div></div>`}).join('')}</div>`;
+}
+function promoCard(p,i){
+  const [lab,cls]=scoreLabel(p.composite), dur=S.data.durations[p.episode]||0, ai=p.source==='llm';
+  const bars=dur?p.segments.map(s=>`<i style="left:${100*s.start/dur}%;width:${100*(s.end-s.start)/dur}%"></i>`).join(''):'';
+  const aiHook=ai&&p.hook?`<p>${esc(p.hook)}</p>`:'', aiCliff=ai&&p.cliffhanger?`<p>${esc(p.cliffhanger)}</p>`:'';
+  const why=ai&&p.why_it_works?esc(p.why_it_works):`Picked by simple rules: opening strength ${(+p.rule_scores.hook).toFixed(0)}/10, ending tension ${(+p.rule_scores.cliff).toFixed(0)}/10. Use Gemini for a smarter explanation.`;
+  const flags=(p.flags||[]).map(f=>`<div class="note warn" style="margin:8px 0 0;padding:7px 12px">⚠ ${esc(humanFlag(f))}</div>`).join('');
+  const sh=S.data.script_available?`<button class="btn" data-lines="${i}">📜 Show the script lines</button>`:'';
+  const join=p.segments.length>1?`<span class="chip b">${p.segments.length} pieces joined</span>`:'';
+  return `<article class="promo" id="pc${i}"><div class="rank"><div class="no">#${p.rank}</div><div class="sc">${p.composite.toFixed(1)}<small> /10</small></div><div class="lbl ${cls}">${lab}</div></div>
+  <div><h3>Episode ${p.episode} · ${segText(p)}</h3>
+   <div class="when"><span class="chip">⏱ ${Math.round(p.duration_s)} seconds</span>${join}${ai?'<span class="chip g">AI-picked</span>':'<span class="chip a">rule-picked</span>'}<span class="chip">exact: ${p.segments.map(s=>mmssx(s.start)+'–'+mmssx(s.end)).join(', ')}</span></div>
+   <div class="bar" title="Where this clip sits inside the episode">${bars}</div>
+   <div class="box h"><div class="t">🪝 Opens with (first 3 seconds)</div><q>${esc(p.hook_line_verbatim)}</q>${aiHook}</div>
+   <div class="box c"><div class="t">🧗 Cuts at (leaves viewers hanging)</div><q>${esc(p.end_line_verbatim)}</q>${aiCliff}</div>
+   <div class="box w"><div class="t">💡 Why it works</div><p>${why}</p>${p.why_ranked_here?`<p><b>Why it ranks here:</b> ${esc(p.why_ranked_here)}</p>`:''}</div>
+   ${meters(p)}${flags}
+   <div class="acts"><button class="btn" data-copy="${i}">📋 Copy timestamps</button>${sh}</div>
+   <div class="lines" id="ln${i}" hidden></div></div></article>`;
+}
+function renderBest(){
+  const rows=S.data.promos, n=Math.min(S.data.meta.top_n||10,rows.length);
+  $('#t_best').innerHTML=`<p class="hint" style="margin:0 0 4px">Highest priority first. Scores are out of 10 (8+ excellent, 7+ strong, 6+ good).</p>`+rows.slice(0,n).map(promoCard).join('');
+  $('#t_best').onclick=async e=>{
+    const c=e.target.closest('[data-copy]'), l=e.target.closest('[data-lines]');
+    if(c){const p=rows[+c.dataset.copy];copyText(p.segments.map(s=>`Episode ${s.episode}: ${mmssx(s.start)} - ${mmssx(s.end)}`).join('\n'))}
+    if(l){const i=+l.dataset.lines, box=$('#ln'+i);
+      if(!box.hidden){box.hidden=true;l.textContent='📜 Show the script lines';return}
+      l.textContent='Loading…'; box.innerHTML=await linesHtml(rows[i]); box.hidden=false; l.textContent='🙈 Hide the script lines';}
+  };
+}
+async function getEp(n){ if(!S.ep[S.run+'_'+n]) S.ep[S.run+'_'+n]=await api(`/api/episode?run=${S.run}&ep=${n}`); return S.ep[S.run+'_'+n]; }
+function lineHtml(b,hl){
+  const who=b.kind==='dialogue'?`<span class="who">${esc(b.speaker)}:</span> ${esc(b.text)}`:`<span class="act">${b.kind==='action'?'(action)':'(sound)'} ${esc(b.text)}</span>`;
+  return `<div class="ln${hl?' hl':''}"><code>${mmssx(b.start)}</code><div>${who}</div></div>`;
+}
+async function linesHtml(p){
+  try{
+    const ep=await getEp(p.episode);
+    return p.segments.map((s,k)=>ep.beats.filter(b=>b.start>=s.start-.05&&b.end<=s.end+.3).map(b=>lineHtml(b,true)).join('')+(k<p.segments.length-1?'<div class="ln cut">— cut to the next piece —</div>':'')).join('');
+  }catch(e){return `<div class="note err" style="margin:8px">${esc(e.message)}</div>`}
+}
+function copyText(t){
+  const done=()=>toast('Copied: '+t.split('\n')[0]+(t.includes('\n')?' …':''));
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fb())}else fb();
+  function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}
+}
+
+/* ---- all promos table ---- */
+function renderAll(){
+  const rows=S.data.promos, eps=[...new Set(rows.map(r=>r.episode))].sort((a,b)=>a-b);
+  $('#t_all').innerHTML=`<div class="filters"><input type="text" id="q" placeholder="Search words, e.g. “ring” or “poison”" style="flex:1;min-width:220px">
+   <select id="fe"><option value="">All episodes</option>${eps.map(e=>`<option>${e}</option>`).join('')}</select>
+   <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ff"> Only ones to double-check</label><span class="hint" id="cnt"></span></div>
+   <div class="tblwrap"><table><thead><tr>${[['rank','#'],['episode','Episode'],['start','Start → End'],['dur','Length'],['score','Score'],['hook','Opens with'],['end','Ends on'],['flag','Notes']].map(([k,n])=>`<th data-k="${k}">${n}</th>`).join('')}</tr></thead><tbody id="tb"></tbody></table></div>`;
+  const draw=()=>{
+    const q=$('#q').value.toLowerCase(), fe=$('#fe').value, ff=$('#ff').checked;
+    let v=rows.filter(r=>(!fe||String(r.episode)===fe)&&(!ff||(r.flags&&r.flags.length))&&(!q||(r.hook_line_verbatim+' '+r.end_line_verbatim+' '+r.hook+' '+r.cliffhanger+' '+r.why_it_works).toLowerCase().includes(q)));
+    const key={rank:r=>r.rank,episode:r=>r.episode,start:r=>r.segments[0].start,dur:r=>r.duration_s,score:r=>r.composite,hook:r=>r.hook_line_verbatim,end:r=>r.end_line_verbatim,flag:r=>(r.flags||[]).length}[S.sort.k];
+    v=v.slice().sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*S.sort.d});
+    $('#cnt').textContent=`${v.length} of ${rows.length}`;
+    $('#tb').innerHTML=v.map(r=>`<tr><td><b>${r.rank}</b></td><td><a href="#" data-ep="${r.episode}">Ep ${r.episode}</a></td><td style="white-space:nowrap">${segText(r)}</td><td>${Math.round(r.duration_s)}s</td><td><b>${r.composite.toFixed(1)}</b></td><td>${esc(r.hook_line_verbatim.slice(0,90))}</td><td>${esc(r.end_line_verbatim.slice(0,90))}</td><td>${(r.flags||[]).length?'⚠ '+esc(humanFlag(r.flags[0])):''}</td></tr>`).join('');
+  };
+  ['input','change'].forEach(e=>{$('#q').addEventListener(e,draw);$('#fe').addEventListener(e,draw);$('#ff').addEventListener(e,draw)});
+  $('#t_all thead').onclick=e=>{const th=e.target.closest('th');if(!th)return;S.sort=S.sort.k===th.dataset.k?{k:th.dataset.k,d:-S.sort.d}:{k:th.dataset.k,d:1};draw()};
+  $('#tb').onclick=e=>{const a=e.target.closest('[data-ep]');if(a){e.preventDefault();$('#epSel').value=a.dataset.ep;drawEp();showTab('ep')}};
+  draw();
+}
+
+/* ---- episode view ---- */
+function renderEp(){
+  const rows=S.data.promos, D=S.data.durations, eps=Object.keys(D).map(Number).sort((a,b)=>a-b), have=new Set(rows.map(r=>r.episode));
+  if(!S.data.script_available){$('#t_ep').innerHTML='<div class="note info">The script files for this run are no longer on this computer, so the episode view is unavailable. Add the scripts again to use it.</div>';return}
+  $('#t_ep').innerHTML=`<div class="row"><button class="btn" id="epPrev">◀</button><select id="epSel">${eps.map(e=>`<option value="${e}">Episode ${e}${have.has(e)?' ★':''}</option>`).join('')}</select><button class="btn" id="epNext">▶</button><span class="hint">★ = has at least one promo</span></div><div id="epBody"></div>`;
+  $('#epSel').value=[...have][0]||eps[0];
+  $('#epSel').onchange=drawEp; $('#epPrev').onclick=()=>{$('#epSel').selectedIndex=Math.max(0,$('#epSel').selectedIndex-1);drawEp()}; $('#epNext').onclick=()=>{const s=$('#epSel');s.selectedIndex=Math.min(s.options.length-1,s.selectedIndex+1);drawEp()};
+  drawEp();
+}
+async function drawEp(){
+  const n=+$('#epSel').value, mine=S.data.promos.filter(r=>r.episode===n), dur=S.data.durations[n]||1;
+  const body=$('#epBody'); body.innerHTML='<p class="hint">Loading…</p>';
+  try{
+    const ep=await getEp(n);
+    const spans=[]; mine.forEach((r,i)=>r.segments.forEach(s=>spans.push([s.start,s.end,COLORS[i%COLORS.length],r.rank])));
+    body.innerHTML=`<p class="hint" style="margin:14px 0 0">${esc(ep.logline)}</p>
+     <div class="big-bar">${spans.map(s=>`<div style="left:${100*s[0]/dur}%;width:${100*(s[1]-s[0])/dur}%;background:${s[2]}">#${s[3]}</div>`).join('')}</div>
+     <div class="legend"><span>Length ${mmss(dur)}</span>${mine.length?mine.map((r,i)=>`<span><i style="background:${COLORS[i%COLORS.length]}"></i>Promo #${r.rank} (${segText(r)})</span>`).join(''):'<span>No promo picked in this episode.</span>'}</div>
+     <div class="lines" style="max-height:none">${ep.beats.map(b=>{const sp=spans.find(s=>b.start>=s[0]-.05&&b.end<=s[1]+.3);return `<div class="ln${sp?' hl':''}" ${sp?`style="border-left-color:${sp[2]};background:${sp[2]}14"`:''}><code>${mmssx(b.start)}</code><div>${b.kind==='dialogue'?`<span class="who">${esc(b.speaker)}:</span> ${esc(b.text)}`:`<span class="act">${b.kind==='action'?'(action)':'(sound)'} ${esc(b.text)}</span>`}</div></div>`}).join('')}</div>`;
+  }catch(e){body.innerHTML=`<div class="note err">${esc(e.message)}</div>`}
+}
+
+/* ---- trust ---- */
+const CK={length_20_60:['Every clip is between 20 and 60 seconds','The brief requires this.',true],
+ inside_episode:['Every clip sits inside its episode','No timestamps run past the end.',true],
+ segments_in_order:['Joined pieces play in the right order','',true],
+ hook_within_3s:['Every clip opens on a spoken line or action within 3 seconds','The “hook” rule.',true],
+ ends_unresolved:['No clip ends on a calm, wrapped-up moment','The “cliffhanger” rule.',true],
+ starts_on_shot_cut:['Clip starts exactly on a camera cut','Nice to have — makes the editor’s job cleaner.',false],
+ ends_on_shot_cut:['Clip ends exactly on a camera cut','Nice to have.',false]};
+function renderTrust(){
+  const sm=S.data.summary, I=sm.insights||{}, N=S.data.promos.length||1, cp=I.check_pass||{};
+  const ck=Object.keys(CK).filter(k=>k in cp).map(k=>{const [t,d,hard]=CK[k],v=cp[k],pc=Math.round(100*v/N);
+    const ic=pc>=99?'✅':(hard?(pc>=90?'🟡':'🔴'):(pc>=60?'🟡':'🟠'));
+    return `<div class="ck"><div class="ic">${ic}</div><div><b>${t}</b><span>${d}</span></div><div class="pc">${v}/${N} (${pc}%)</div></div>`}).join('');
+  const pct=x=>Math.round(100*x/N);
+  const weak=[
+   [I.opens_on_action,`Opens on something you SEE rather than hear (${I.opens_on_action}/${N}, ${pct(I.opens_on_action)}%). The app reads scripts, not video, so it can't tell if a visual hook really lands. Watch these.`],
+   [I.ends_at_episode_end,`Ends at the very last second of its episode (${I.ends_at_episode_end}/${N}). Episode endings are written as cliffhangers, so the app tends to favour them — check they are genuinely good.`],
+   [I.many_speakers,`Has 4+ people talking (${I.many_speakers}/${N}). Strangers find these hard to follow.`],
+   [I.late_episodes,`Comes from episodes 36–50 (${I.late_episodes}/${N}, ${pct(I.late_episodes)}%). Late clips often need earlier story to make sense and may spoil twists.`]];
+  const allLogs=(sm.log||[]), dups=allLogs.filter(l=>/dropped overlapping duplicate/.test(l)).length, logs=allLogs.filter(l=>!/dropped overlapping duplicate/.test(l));
+  const u=sm.usage;
+  $('#t_trust').innerHTML=`<div class="card" style="margin-top:0"><h2>Automatic checks</h2><p class="sub">Run by code on every promo, whether Gemini or the simple rules picked it.</p>${ck}</div>
+   <div class="card"><h2>Where it may be wrong</h2><p class="sub">Honest limits — please eyeball these.</p><ul style="margin:0;padding-left:20px">${weak.filter(w=>w[0]>0).map(w=>`<li style="margin:6px 0">${w[1]}</li>`).join('')||'<li>Nothing unusual found.</li>'}</ul>
+   <p class="hint" style="margin-bottom:0">In general: it reads text, not pictures or sound, and a human editor should make the final call.</p></div>
+   <div class="card"><h2>Notes from this run</h2>${logs.length?`<ul style="padding-left:20px;margin:8px 0 0">${logs.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'<p class="sub" style="margin:6px 0 0">Clean run — no Gemini answer was rejected and no fallbacks were needed.</p>'}
+   ${dups?`<p class="hint">Housekeeping: ${dups} near-identical second pick(s) were removed so the list has no duplicates.</p>`:''}
+   ${u?`<p class="hint">Gemini calls: ${u.calls} · already saved from before: ${u.cached} · words processed: ${(u.tokens_in+u.tokens_out).toLocaleString()} tokens · failed calls: ${u.failures}</p>`:''}</div>
+   <div class="card"><h2>Compare with hand-labelled episodes</h2><p class="sub">Only meaningful for the show “I Married a Broken Soldier. He was a Duke”. 10 episodes were labelled by an AI from the script text — an editor's labels would be a better yardstick.</p>
+   <button class="btn" id="evalBtn">Score this run</button><div id="evalOut"></div></div>
+   <details><summary>Full technical report</summary><pre class="log" style="max-height:420px">${esc(S.data.quality_md)}</pre></details>`;
+  $('#evalBtn').onclick=async()=>{
+    try{const r=await api('/api/eval?run='+S.run,{method:'POST'});
+      $('#evalOut').innerHTML=`<div class="kpis"><div class="kpi"><b>${r.ep_hit_len}/${r.episodes}</b><span>episodes where a good moment was found</span></div><div class="kpi"><b>${r.strong_hit_len}/${r.strong}</b><span>“strong” moments recovered</span></div><div class="kpi"><b>${r.picks_hit_len}/${r.picks}</b><span>picks that landed on a good moment</span></div></div>${r.misses.length?`<details><summary>Where it missed</summary><div class="inner">${r.misses.map(esc).join('<br>')}</div></details>`:''}`;
+    }catch(e){note($('#evalOut'),'err',esc(e.message))}
+  };
+}
+
+/* ---- download ---- */
+function renderDl(){
+  const id=S.run, L=f=>`/api/download?run=${id}&file=${f}`, st='style="text-decoration:none"';
+  $('#t_dl').innerHTML=`<div class="card" style="margin-top:0"><h2>Take the results with you</h2>
+  <p class="sub">The report lists every promo with its rating out of 10, the exact times, the hook, the cliffhanger and why it works. Open it in any browser, or print it.</p>
+  <div class="row"><a class="btn primary big" href="${L('report')}" ${st}>⬇ Download the rated report (.html)</a>
+  <a class="btn" href="${L('report')}&inline=1" target="_blank" rel="noopener" ${st}>👁 Open it here first</a></div>
+  <div class="row" style="margin-top:10px"><a class="btn" href="${L('csv')}" ${st}>📊 Spreadsheet with ratings (.csv, opens in Excel)</a>
+  <a class="btn" href="${L('zip')}" ${st}>📦 Report + spreadsheet + quality notes (.zip)</a></div>
+  <div class="note warn">These files include short quotes from the scripts. Share them only with the people who own the scripts.</div>
+  <p class="hint" style="margin-top:12px">Only for checking the work: <a href="${L('audit')}">raw data and Gemini's original answers (.zip)</a>. You don't need this to use the promos.</p></div>`;
+}
+
+/* ---------- start ---------- */
+$('#earlierBtn').onclick=async()=>{ const id=$('#earlierSel').value; try{ await loadResults(id) }catch(e){ toast(e.message) } };
+(async function init(){
+  try{
+    const i=await api('/api/info'); S.envKey=i.has_env_key; S.defModel=i.default_model; S.dep=i;
+    $('#model').value=i.default_model; $('#ver').textContent=i.deployed?'':` · Python ${i.python}`;
+    $('#folderWrap').hidden=!i.allow_folder;
+    if(!i.allow_user_keys){ $('#keyLabel').hidden=true; $('#key').hidden=true; $('#keyShow').hidden=true; $('#keyCheck').textContent='See available models'; }
+    if(i.has_env_key){ $('#envKey').hidden=false; $('#envKey').textContent=i.deployed
+        ? 'This site already has a Gemini key set up, so you can just press Run'+(i.allow_user_keys?' (or paste your own key).':'.')
+        : "A key was found in your computer's GEMINI_API_KEY setting, so you can leave the box empty."; }
+    else if(!i.allow_user_keys){ $('#envKey').hidden=false; $('#envKey').className='note warn'; $('#envKey').textContent='No Gemini key is set up on this site. Use the quick scan (no AI), or ask the site owner to add one.'; }
+    if(i.deployed){ const h=Math.round(i.cleanup_hours*10)/10;
+      $('#foot').innerHTML='Your scripts and results are private to this browser session and are kept on the server '+(h>0?'for about '+h+' hours, then deleted automatically':'until you delete them')+'. Scripts are sent to Google Gemini only when you choose the AI engine. <button class="linkbtn" id="forget">Delete my data now</button>';
+      $('#forget').onclick=async()=>{ if(!confirm('Delete your uploaded scripts and all results from this server?')) return;
+        try{ await post('/api/forget',{}); location.reload(); }catch(e){ toast(e.message) } }; }
+    $('#modelChips').innerHTML=`<button class="chip g" data-m="${esc(i.default_model)}">${esc(i.default_model)} ★ default</button>`;
+    $('#modelChips .chip').onclick=()=>{$('#model').value=i.default_model};
+    if(i.runs.length){ $('#earlierBox').hidden=false; $('#earlierSel').innerHTML=i.runs.map(r=>`<option value="${r.id}">${r.id.replace(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})(?:-[0-9a-f]+)?$/,'$1-$2-$3 $4:$5:$6')} · ${r.mode==='gemini'?'Gemini':'quick scan'}${r.quick?' (test)':''}</option>`).join(''); }
+    if(i.pack) packOk(i.pack);
+  }catch(e){ note($('#packMsg'),'err',esc(e.message)); }
+  updateFlow();
+})();
+</script>
+</body>
+</html>

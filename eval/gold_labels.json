@@ -1,0 +1,23 @@
+{
+  "_about": "Hand-labelled reference promo windows for 10 episodes. Labelled by Claude (an AI) from the screenplay text ONLY, before seeing the tool's picks for these episodes. Windows are [start_s, end_s] inside the episode. 'strong' = would post; 'ok' = usable but weaker (soft cliffhanger or needs context). This is a sanity benchmark, NOT ground truth: a Kuku editor's labels should replace it.",
+  "episodes": {
+    "5":  [{"w": [25.4, 65.5],  "s": "strong", "note": "'dead to the Ashcroft family' -> ledger flung in mud -> Juliana drops to knees"},
+            {"w": [77.8, 104.2], "s": "ok",     "note": "'They dirtied it' -> beggar's wife taunt -> 'Choose your next words carefully'"}],
+    "9":  [{"w": [75.1, 115.5], "s": "ok",     "note": "village gossip is dangerous -> noble hears Duke rumour -> 'Impossible.'"},
+            {"w": [2.0, 54.3],   "s": "ok",     "note": "pounding at door, dying boy, remedy, 'Why isn't it working?' 'Wait.'"}],
+    "14": [{"w": [0.5, 30.0],   "s": "ok",     "note": "bloody hand reveals the ring, 'release my husband'"},
+            {"w": [51.8, 87.6],  "s": "strong", "note": "'I didn't lose you' -> protective vow -> clenched fist, bass boom"}],
+    "17": [{"w": [14.3, 36.5],  "s": "ok",     "note": "weakest episode for promos: only soft romance; 'no one will hurt you again' vow"}],
+    "21": [{"w": [3.5, 40.5],   "s": "strong", "note": "doors slam 'Toby is dying!' -> doctors refused -> 'We go now'"},
+            {"w": [91.0, 114.0], "s": "ok",     "note": "'Is someone ill? The Dowager Duchess?' -> 'she is dying'"}],
+    "24": [{"w": [6.8, 48.5],   "s": "ok",     "note": "'Who are you?' -> riding-crop strike -> 'teach you your place'"},
+            {"w": [57.8, 92.0],  "s": "ok",     "note": "scrub the hearth, threat to Prudence, 'You cannot stop the healer'"}],
+    "28": [{"w": [4.9, 48.2],   "s": "strong", "note": "'looks like a poisoner' -> Duchess: 'Catherine knew! They have been--' collapse"},
+            {"w": [91.2, 138.5], "s": "strong", "note": "identity reveal 'Lady Juliana Ashcroft' -> wet cells -> gallows threat"}],
+    "31": [{"w": [118.4, 160.0],"s": "strong", "note": "'why so desperate to make me kneel?' -> red-hot iron, mother's book to ash"}],
+    "34": [{"w": [139.6, 190.0],"s": "strong", "note": "'refuse to repent' -> 'No.' -> Judge rises, hand raised: verdict pending"},
+            {"w": [81.3, 117.4], "s": "ok",     "note": "'It was not a ritual!' -> gavel -> 'The people call it poisoning!'"}],
+    "36": [{"w": [123.8, 160.5],"s": "strong", "note": "'Juliana... is in a cell?' -> executed after the wedding -> 'killing my wife afterward'"},
+            {"w": [146.5, 200.75],"s": "strong","note": "'What wedding?' -> two days -> 'their dead Duke is coming home'"}]
+  }
+}

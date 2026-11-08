@@ -1,0 +1,20 @@
+# Render "Blueprint": lets you deploy with one click (New + > Blueprint > pick this repo).
+# You can also create a plain "Web Service" by hand with the same Start Command (see README).
+services:
+  - type: web
+    name: kuku-promo-finder
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt     # the app has no dependencies; this line just satisfies Render
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: APP_PASSWORD          # Render asks you for this when you create the Blueprint. Choose a strong one.
+        sync: false
+      - key: GEMINI_API_KEY        # optional: your own free Gemini key, shared only with people who know APP_PASSWORD
+        sync: false
+      - key: ALLOW_USER_KEYS
+        value: "true"
+      - key: CLEANUP_HOURS
+        value: "6"
